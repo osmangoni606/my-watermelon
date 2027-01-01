@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover FreshDrop watermelons. Explore our selection and order conveniently through WhatsApp.">
+<title>FreshDrop | Freshness Delivered</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --green: #153d2b;
+  --green2: #245b3d;
+  --red: #ed4b55;
+  --cream: #fffaf0;
+  --light: #f3f7ee;
+  --text: #193327;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  padding: 20px 0;
+  background: rgba(255,250,240,.95);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #e9eee4;
+  backdrop-filter: blur(12px);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--red); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--red); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--red);
+  color: white;
+  padding: 14px 23px;
+  border-radius: 50px;
+  font-weight: 700;
+  transition: .25s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background: #d93843;
+  box-shadow: 0 10px 25px #ed4b5530;
+}
+
+.btn-green {
+  background: var(--green);
+}
+
+.btn-green:hover { background: var(--green2); }
+
+.hero {
+  padding: 85px 0 95px;
+  background:
+    radial-gradient(circle at 85% 20%, #e7f0dc 0, transparent 35%),
+    var(--cream);
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #e5f0df;
+  color: var(--green2);
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(46px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  color: var(--green);
+}
+
+h1 span { color: var(--red); }
+
+.hero p {
+  color: #64756b;
+  margin: 22px 0 30px;
+  max-width: 460px;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.hero-visual {
+  min-height: 440px;
+  background: #e8f0df;
+  border-radius: 45% 45% 35% 35%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-visual svg {
+  width: 90%;
+  max-width: 440px;
+  filter: drop-shadow(0 25px 20px #143c2a22);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.floating-label {
+  position: absolute;
+  bottom: 40px;
+  right: 0;
+  background: white;
+  padding: 13px 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px #00000010;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: clamp(34px, 4vw, 46px);
+  color: var(--green);
+}
+
+.section-heading p {
+  color: #77867b;
+  margin-top: 10px;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.benefit {
+  background: white;
+  border: 1px solid #edf0e9;
+  padding: 30px;
+  border-radius: 22px;
+  text-align: center;
+  transition: .25s;
+}
+
+.benefit:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px #153d2b0c;
+}
+
+.benefit-icon {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.benefit h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.benefit p {
+  color: #77867b;
+  font-size: 14px;
+}
+
+.products {
+  background: var(--light);
+}
+
+.product-card {
+  background: white;
+  max-width: 760px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 30px;
+  border-radius: 28px;
+  box-shadow: 0 15px 40px #153d2b0b;
+}
+
+.product-art {
+  background: #e8f0df;
+  min-height: 280px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.product-art svg { width: 85%; }
+
+.product-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--green);
+}
+
+.product-info p {
+  color: #718075;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.price {
+  color: var(--red);
+  font-size: 25px;
+  font-weight: 800;
+  margin: 15px 0 20px;
+}
+
+.price small {
+  color: #849087;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.order-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.step {
+  text-align: center;
+  padding: 20px;
+}
+
+.step-number {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin: auto auto 15px;
+  background: var(--green);
+  color: white;
+  font-weight: 800;
+  font-size: 20px;
+  border-radius: 50%;
+}
+
+.step p {
+  color: #77867b;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.cta {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 75px 25px;
+  border-radius: 30px;
+  margin: 25px auto 85px;
+}
+
+.cta h2 {
+  font-size: clamp(34px, 5vw, 48px);
+}
+
+.cta p {
+  color: #d4e4d8;
+  margin: 15px 0 25px;
+}
+
+.faq {
+  max-width: 750px;
+  margin: auto;
+}
+
+details {
+  background: white;
+  border: 1px solid #e9eee4;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  padding: 19px 22px;
+}
+
+summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details p {
+  color: #718075;
+  font-size: 14px;
+  padding-top: 13px;
+}
+
+footer {
+  background: #102c20;
+  color: white;
+  padding: 35px 0;
+  text-align: center;
+}
+
+footer p {
+  color: #b7c9bb;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 20;
+  background: #20bd65;
+  color: white;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  box-shadow: 0 5px 20px #0003;
+}
+
+@media(max-width: 760px) {
+  .nav-links { display: none; }
+
+  .hero { padding: 55px 0; }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-visual { min-height: 310px; }
+
+  .benefits { grid-template-columns: 1fr; }
+
+  .product-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .order-steps { grid-template-columns: 1fr; }
+
+  .section { padding: 60px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Fresh<span>Drop.</span></a>
+
+      <div class="nav-links">
+        <a href="#about">Why FreshDrop</a>
+        <a href="#products">Our Product</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <a href="#products" class="btn">Order Now ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div>
+      <span class="eyebrow">FRESHNESS IN EVERY BITE</span>
+
+      <h1>
+        A Little Slice<br>
+        Of <span>Happiness.</span>
+      </h1>
+
+      <p>
+        Bring home the refreshing taste of watermelon.
+        Explore FreshDrop's selection and order
+        conveniently from your home.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#products" class="btn">Explore Watermelons →</a>
+        <a href="#about" class="btn btn-green">Discover FreshDrop</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Original watermelon illustration -->
+      <svg viewBox="0 0 440 390" fill="none"
+           xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="220" cy="345" rx="170" ry="22"
+                 fill="#153D2B" opacity=".12"/>
+        <path d="M55 200C55 94 128 35 220 35
+                 C312 35 385 94 385 200
+                 C385 289 312 337 220 337
+                 C128 337 55 289 55 200Z"
+              fill="#245B3D"/>
+        <path d="M75 195C75 109 136 57 220 57
+                 C304 57 365 109 365 195
+                 C365 270 304 315 220 315
+                 C136 315 75 270 75 195Z"
+              fill="#ED4B55"/>
+        <path d="M94 192C94 125 145 79 220 79
+                 C295 79 346 125 346 192
+                 C346 254 295 294 220 294
+                 C145 294 94 254 94 192Z"
+              stroke="#FF9B87" stroke-width="4"
+              opacity=".65"/>
+        <g fill="#183D2B">
+          <ellipse cx="160" cy="143" rx="6" ry="12"
+                   transform="rotate(-25 160 143)"/>
+          <ellipse cx="222" cy="123" rx="6" ry="12"/>
+          <ellipse cx="282" cy="150" rx="6" ry="12"
+                   transform="rotate(25 282 150)"/>
+          <ellipse cx="125" cy="205" rx="6" ry="12"/>
+          <ellipse cx="193" cy="190" rx="6" ry="12"
+                   transform="rotate(20 193 190)"/>
+          <ellipse cx="254" cy="209" rx="6" ry="12"/>
+          <ellipse cx="313" cy="205" rx="6" ry="12"
+                   transform="rotate(-20 313 205)"/>
+          <ellipse cx="165" cy="256" rx="6" ry="12"/>
+          <ellipse cx="228" cy="270" rx="6" ry="12"/>
+          <ellipse cx="280" cy="253" rx="6" ry="12"/>
+        </g>
+        <path d="M100 108C140 65 195 50 243 59"
+              stroke="white" stroke-width="7"
+              stroke-linecap="round" opacity=".3"/>
+      </svg>
+
+      <div class="floating-label">🍉 Made for refreshing moments</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">THE FRESHDROP DIFFERENCE</span>
+      <h2>Why Choose FreshDrop?</h2>
+      <p>A simple way to bring watermelon home.</p>
+    </div>
+
+    <div class="benefits">
+
+      <div class="benefit">
+        <div class="benefit-icon">🍉</div>
+        <h3>Watermelon Selection</h3>
+        <p>Explore our available watermelon selection
+           and find the right option for your home.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">🏡</div>
+        <h3>Home Delivery</h3>
+        <p>Enjoy the convenience of arranging
+           local delivery directly with us.</p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-icon">💬</div>
+        <h3>Easy Ordering</h3>
+        <p>Have questions? Contact us directly
+           through WhatsApp.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section products" id="products">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">OUR SELECTION</span>
+      <h2>Meet Your Next Refreshment.</h2>
+      <p>Discover our available watermelon options.</p>
+    </div>
+
+    <div class="product-card">
+
+      <div class="product-art">
+        <svg viewBox="0 0 300 250" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="150" cy="220" rx="110" ry="14"
+                   fill="#153D2B" opacity=".12"/>
+          <path d="M43 125C43 65 89 29 150 29
+                   C211 29 257 65 257 125
+                   C257 181 211 215 150 215
+                   C89 215 43 181 43 125Z"
+                fill="#245B3D"/>
+          <path d="M60 125C60 75 98 46 150 46
+                   C202 46 240 75 240 125
+                   C240 170 202 197 150 197
+                   C98 197 60 170 60 125Z"
+                fill="#ED4B55"/>
+          <g fill="#173B29">
+            <ellipse cx="115" cy="105" rx="5" ry="10"/>
+            <ellipse cx="150" cy="82" rx="5" ry="10"/>
+            <ellipse cx="187" cy="108" rx="5" ry="10"/>
+            <ellipse cx="100" cy="147" rx="5" ry="10"/>
+            <ellipse cx="150" cy="142" rx="5" ry="10"/>
+            <ellipse cx="202" cy="148" rx="5" ry="10"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="product-info">
+        <span class="eyebrow">FRESHDROP PICK</span>
+        <h3>Fresh Watermelon</h3>
+        <p>
+          Explore our available selection.
+          Contact us to confirm today's options,
+          availability and delivery details.
+        </p>
+
+        <div class="price">
+          ৳1,000 – ৳2,000
+          <br><small>Depending on your selection</small>
+        </div>
+
+        <a href="#" class="btn order-link"
+           data-message="Hello FreshDrop! I am interested in ordering watermelon. Please share your available options and prices.">
+           Order on WhatsApp ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">SIMPLE & CONVENIENT</span>
+      <h2>How To Order?</h2>
+      <p>Getting your watermelon is easy.</p>
+    </div>
+
+    <div class="order-steps">
+
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Explore</h3>
+        <p>Discover our available watermelon options.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Contact Us</h3>
+        <p>Send us a WhatsApp message about your order.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Arrange Delivery</h3>
+        <p>Confirm the price, address and delivery details.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">NEED TO KNOW?</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq">
+
+      <details>
+        <summary>What is the price of your watermelons?</summary>
+        <p>Our listed price range is ৳1,000–৳2,000.
+           Contact us for the current available options and exact prices.</p>
+      </details>
+
+      <details>
+        <summary>Do you offer home delivery?</summary>
+        <p>We offer local delivery. Please contact us
+           to confirm whether your address is covered.</p>
+      </details>
+
+      <details>
+        <summary>How can I place an order?</summary>
+        <p>Simply click any Order on WhatsApp button
+           and send us your enquiry.</p>
+      </details>
+
+      <details>
+        <summary>Can I check availability before ordering?</summary>
+        <p>Yes. Message us on WhatsApp to check
+           current availability and pricing.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <section class="cta">
+    <h2>Ready For A Fresh Bite?</h2>
+    <p>Your next refreshing moment starts with FreshDrop.</p>
+    <a href="#" class="btn order-link"
+       data-message="Hello FreshDrop! I would like to know more about ordering watermelon.">
+       Order Your Watermelon ↗
+    </a>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="container">
+    <a href="#" class="logo" style="color:white">
+      Fresh<span>Drop.</span>
+    </a>
+    <p>Freshness delivered, one watermelon at a time.</p>
+    <p>© 2026 FreshDrop. All rights reserved.</p>
+  </div>
+</footer>
+
+<a href="#" class="whatsapp-float order-link"
+   aria-label="Contact FreshDrop on WhatsApp"
+   data-message="Hello FreshDrop! I want to know about your watermelon options.">
+   ☎
+</a>
+
+<script>
+  // IMPORTANT: Replace this with the seller's WhatsApp number.
+  // Use international format without + or spaces.
+  const WHATSAPP_NUMBER = "8801XXXXXXXXX";
+
+  document.querySelectorAll(".order-link").forEach(button => {
+    button.addEventListener("click", function(event) {
+      event.preventDefault();
+
+      if (WHATSAPP_NUMBER.includes("X")) {
+        alert("Please add the FreshDrop WhatsApp number in the website code first.");
+        return;
+      }
+
+      const message = this.dataset.message;
+      const url = "https://wa.me/" + WHATSAPP_NUMBER +
+                  "?text=" + encodeURIComponent(message);
+
+      window.open(url, "_blank");
+    });
+  });
+</script>
+
+</body>
+</html>
